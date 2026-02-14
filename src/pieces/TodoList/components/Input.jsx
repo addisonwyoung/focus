@@ -7,8 +7,8 @@ const Input = ({set}) => {
     <>
 
       <div className="input-outer">
-            <div class="InputContainer">
-        <input placeholder="Search.." id="input" className="input" name="text" type="text" value={value}  onChange={(e) => setValue(e.target.value)}/>
+            <div className="InputContainer">
+        <input placeholder="Todo" id="input" className="input" name="text" type="text" value={value}  onChange={(e) => setValue(e.target.value)}/>
   
       </div>
       <button className="input-button" onClick={
@@ -20,7 +20,8 @@ const Input = ({set}) => {
           set((prev) => [
             ...prev,
             {"name": value,
-              id: crypto.randomUUID()
+              id: crypto.randomUUID(),
+              status: false
             }
           ])
           setValue("")

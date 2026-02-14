@@ -1,18 +1,33 @@
 import React from 'react'
 
-const DisplayTodo = ({list, del}) => {
+const DisplayTodo = ({list, del, set}) => {
   
   return (
     <div className="todos-list-container">{list.map((item) => {
       return <div key={item.id} className="item-container"> 
-            <div className="left"> 
+      <div className="left"> 
+              
+             <span  onClick={() => {
+    set(prev =>
+      prev.map(t =>
+        t.id === item.id
+          ? { ...t, status: !t.status }  // update this one
+          : t                             // leave others unchanged
+      )
+    )
+  }} className={item.status ? "dotFin" : "dot"}></span>
               <div className="list-item">{item.name}</div>
 
-            </div> 
-            <div className="delete-button" onClick={() => {
+      </div> 
+            
+
+
+<button className="delButton" onClick={() => {
         del(item.id)
-     }}> delete </div> 
-     
+     }}>
+      Delete
+</button>
+
      </div>  
     })}</div>
   )

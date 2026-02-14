@@ -2,7 +2,7 @@ import React from 'react'
 
 const Header = () => {
   return (
-    <div id="header">To-Do List</div>
+    <div className="comp-header">To-Do List</div>
   )
 }
 

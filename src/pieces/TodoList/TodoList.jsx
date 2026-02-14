@@ -7,11 +7,13 @@ import DisplayTodo from './components/DisplayTodo'
 
 const TodoList = () => {
   const [todos, setTodos] = useState([{
-    name: "hi first task",
-    id: crypto.randomUUID()
+    name: "first task",
+    id: crypto.randomUUID(),
+    status: false
   }, {
-    name: "hi second task",
-    id: crypto.randomUUID()
+    name: "second task",
+    id: crypto.randomUUID(),
+    status: false
   }])
 
   function onDelete(id)
@@ -19,10 +21,11 @@ const TodoList = () => {
     setTodos(prev => prev.filter(item => item.id !== id))
   }
   return (
+    
     <div className="todolist-outer-container">
       <Header>jj</Header>
       <Input set={setTodos}></Input>
-      <DisplayTodo list={todos} del={onDelete}></DisplayTodo>
+      <DisplayTodo list={todos} del={onDelete} set={setTodos}></DisplayTodo>
     </div>
   )
 }
